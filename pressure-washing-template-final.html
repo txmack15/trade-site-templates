@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{businessName}} | {{cityState}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dirty: #4a4238;
+    --dirty-2: #6b5f4f;
+    --clean: #1a2f2b;
+    --mist: #3d8b7a;
+    --paper: #f7f5ef;
+    --wet: #e8e2d0;
+    --brass: #c9a13b;
+    --ink: #14201d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  h1, h2, h3, .brand, .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.01em;
+  }
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid var(--mist); outline-offset: 2px; }
+
+  /* Header + nav */
+  header {
+    background: var(--paper);
+    border-bottom: 1px solid var(--wet);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  header .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+  }
+  .brand { font-size: 1.5rem; color: var(--clean); }
+  nav.desktop-nav {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  nav.desktop-nav a {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--clean);
+    text-decoration: none;
+    position: relative;
+    padding: 4px 0;
+  }
+  nav.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -2px;
+    width: 0; height: 2px;
+    background: var(--brass);
+    transition: width 0.2s ease;
+  }
+  nav.desktop-nav a:hover::after { width: 100%; }
+  .header-cta {
+    background: var(--clean);
+    color: var(--paper);
+    padding: 11px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+  }
+  .header-cta:hover { background: var(--mist); }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 40px;
+    height: 40px;
+    position: relative;
+  }
+  .menu-toggle span {
+    position: absolute;
+    left: 8px;
+    width: 24px;
+    height: 2px;
+    background: var(--clean);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .menu-toggle span:nth-child(1) { top: 14px; }
+  .menu-toggle span:nth-child(2) { top: 20px; }
+  .menu-toggle span:nth-child(3) { top: 26px; }
+  .menu-toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu-toggle.open span:nth-child(2) { opacity: 0; }
+  .menu-toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .mobile-nav {
+    display: none;
+    flex-direction: column;
+    background: var(--paper);
+    border-bottom: 1px solid var(--wet);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .mobile-nav.open { max-height: 320px; }
+  .mobile-nav a {
+    padding: 16px 24px;
+    border-top: 1px solid var(--wet);
+    text-decoration: none;
+    color: var(--clean);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--dirty);
+  }
+  .hero-clean-panel {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 62%;
+    background: var(--clean);
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 64px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-tag {
+    display: inline-block;
+    color: var(--brass);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6.5vw, 5rem);
+    line-height: 0.95;
+    color: var(--paper);
+    max-width: 14ch;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .hero h1 .fade { color: #a89d8c; }
+  .hero p {
+    font-size: 1.08rem;
+    max-width: 42ch;
+    color: #d9d4c4;
+    margin-bottom: 30px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+  .btn-primary {
+    background: var(--brass);
+    color: var(--ink);
+    padding: 15px 28px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    border: none;
+    display: inline-block;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+  .hero-rating { color: #d9d4c4; font-size: 0.95rem; }
+  .hero-rating strong { color: var(--paper); }
+
+  /* Stats */
+  .stats { background: var(--mist); color: var(--paper); }
+  .stats .wrap {
+    display: flex;
+    justify-content: space-between;
+    padding: 26px 24px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .stat-num { font-size: 2.3rem; line-height: 1; }
+  .stat-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #d3f0e8;
+    margin-top: 4px;
+  }
+
+  section { padding: 68px 0; scroll-margin-top: 76px; }
+  .section-label {
+    color: var(--mist);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.3rem;
+    text-transform: uppercase;
+    max-width: 20ch;
+    margin-bottom: 40px;
+    color: var(--clean);
+  }
+
+  /* Before / after slider */
+  .slider-section { background: var(--paper); }
+  .ba-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    max-height: 420px;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: ew-resize;
+    user-select: none;
+    border: 1px solid var(--wet);
+  }
+  .ba-after, .ba-before {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+  }
+  .ba-after {
+    background: repeating-linear-gradient(135deg, var(--clean), var(--clean) 18px, #223e38 18px, #223e38 36px);
+  }
+  .ba-before {
+    background: repeating-linear-gradient(135deg, var(--dirty), var(--dirty) 14px, var(--dirty-2) 14px, var(--dirty-2) 28px);
+    overflow: hidden;
+  }
+  .ba-before::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 70%, rgba(0,0,0,0.25), transparent 60%);
+  }
+  .ba-label {
+    position: relative;
+    z-index: 2;
+    padding: 16px 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--paper);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .ba-handle {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: var(--brass);
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+  .ba-handle::before {
+    content: '⇔';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px; height: 44px;
+    background: var(--brass);
+    color: var(--ink);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+  }
+  .ba-hint {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6b7770;
+    margin-top: 14px;
+  }
+
+  /* Services */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2px;
+    background: var(--wet);
+    border: 1px solid var(--wet);
+  }
+  .service-card {
+    background: var(--paper);
+    padding: 0;
+  }
+  .service-card summary {
+    padding: 28px 26px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .service-card summary::-webkit-details-marker { display: none; }
+  .service-card .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.85rem;
+    color: var(--brass);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .service-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clean);
+  }
+  .service-card .plus {
+    font-size: 1.4rem;
+    color: var(--mist);
+    line-height: 1;
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+  .service-card[open] .plus { transform: rotate(45deg); }
+  .service-card p {
+    font-size: 0.95rem;
+    color: #5c6b64;
+    padding: 0 26px 28px;
+  }
+  .service-card summary:hover h3 { color: var(--mist); }
+
+  /* About */
+  .about { background: var(--wet); }
+  .about .wrap {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .about p { font-size: 1.05rem; color: #33443e; margin-bottom: 16px; }
+  .review-card {
+    background: var(--clean);
+    color: var(--paper);
+    border-radius: 2px;
+    padding: 28px;
+    position: relative;
+  }
+  .review-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 40px; height: 3px;
+    background: var(--brass);
+  }
+  .review-card .stars { color: var(--brass); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-card p { font-size: 1rem; font-style: italic; color: #d9d4c4; margin-bottom: 14px; }
+  .review-card .author { font-size: 0.85rem; font-weight: 600; color: var(--mist); }
+
+  /* Contact */
+  .contact { background: var(--dirty); color: var(--paper); position: relative; overflow: hidden; }
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 40%;
+    background: var(--clean);
+    clip-path: polygon(30% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+  .contact .wrap {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 0.9fr 0.7fr 1.1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .contact h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.3rem; text-transform: uppercase; margin-bottom: 14px; }
+  .contact p { color: #d9d4c4; font-size: 1.05rem; margin-bottom: 24px; }
+  .contact-details div { margin-bottom: 12px; }
+  .contact-details .label {
+    color: var(--brass);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  footer {
+    padding: 26px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8a9691;
+    background: var(--paper);
+  }
+
+  /* Contact form */
+  .contact-form {
+    background: rgba(247,245,239,0.06);
+    border: 1px solid rgba(247,245,239,0.18);
+    border-radius: 4px;
+    padding: 28px;
+  }
+  .contact-form .form-row { margin-bottom: 16px; }
+  .contact-form label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--brass);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid transparent;
+    border-radius: 2px;
+    padding: 12px 14px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--mist);
+  }
+  .contact-form textarea { resize: vertical; min-height: 90px; }
+  .contact-form button {
+    background: var(--brass);
+    color: var(--ink);
+    border: none;
+    padding: 14px 26px;
+    border-radius: 2px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    width: 100%;
+    transition: transform 0.15s ease;
+  }
+  .contact-form button:hover { transform: translateY(-2px); }
+  .contact-form button:disabled { opacity: 0.6; transform: none; cursor: default; }
+  .form-status {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .form-status.success { color: #8fd9c4; display: block; }
+  .form-status.error { color: #e29a8a; display: block; }
+
+  @media (max-width: 880px) {
+    .about .wrap { grid-template-columns: 1fr; }
+    .contact .wrap { grid-template-columns: 1fr; }
+    .contact::before { display: none; }
+  }
+  @media (max-width: 720px) {
+    nav.desktop-nav, .header-cta { display: none; }
+    .menu-toggle { display: block; }
+    .mobile-nav { display: flex; }
+    .hero-clean-panel { width: 100%; clip-path: none; opacity: 0.94; }
+    .hero { min-height: auto; padding: 8px 0; }
+    section { padding: 48px 0; }
+    .stats .wrap { justify-content: flex-start; }
+    .ba-slider { aspect-ratio: 4 / 5; max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">{{businessName}}</div>
+    <nav class="desktop-nav">
+      <a href="#services">Services</a>
+      <a href="#before-after">Before &amp; After</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="tel:{{phoneRaw}}">Call {{phoneDisplay}}</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="#services">Services</a>
+    <a href="#before-after">Before &amp; After</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:{{phoneRaw}}">Call {{phoneDisplay}}</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-clean-panel"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">{{cityState}} · Pressure Washing</div>
+    <h1>{{headline}}</h1>
+    <p>{{subheadline}}</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="tel:{{phoneRaw}}">Call {{phoneDisplay}}</a>
+      <div class="hero-rating"><strong>{{rating}}★</strong> ({{reviewCount}} Google reviews)</div>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="stat-num">{{rating}}</div><div class="stat-label">Average rating</div></div>
+    <div class="stat"><div class="stat-num">{{reviewCount}}</div><div class="stat-label">Google reviews</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Insured &amp; guaranteed</div></div>
+  </div>
+</div>
+
+<section class="slider-section" id="before-after">
+  <div class="wrap">
+    <div class="section-label">See the difference</div>
+    <h2 class="section-title">Drag to compare</h2>
+    <div class="ba-slider" id="baSlider">
+      <div class="ba-after"><div class="ba-label">After</div></div>
+      <div class="ba-before" id="baBefore" style="width:50%;"><div class="ba-label">Before</div></div>
+      <div class="ba-handle" id="baHandle" style="left:50%;"></div>
+    </div>
+    <p class="ba-hint">Drag the handle to compare a typical before &amp; after result</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-label">Services</div>
+    <h2 class="section-title">Pick your surface. We'll bring it back.</h2>
+    <div class="services-grid">
+      <details class="service-card" open>
+        <summary><div><span class="num">01</span><h3>{{service1Title}}</h3></div><span class="plus">+</span></summary>
+        <p>{{service1Desc}}</p>
+      </details>
+      <details class="service-card">
+        <summary><div><span class="num">02</span><h3>{{service2Title}}</h3></div><span class="plus">+</span></summary>
+        <p>{{service2Desc}}</p>
+      </details>
+      <details class="service-card">
+        <summary><div><span class="num">03</span><h3>{{service3Title}}</h3></div><span class="plus">+</span></summary>
+        <p>{{service3Desc}}</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <div class="section-label">About</div>
+      <h2 class="section-title">{{aboutHeadline}}</h2>
+      <p>{{aboutBody}}</p>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>&ldquo;{{reviewQuote}}&rdquo;</p>
+      <div class="author">— {{reviewAuthor}}</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get a free quote</h2>
+      <p>{{contactPrompt}}</p>
+    </div>
+    <div class="contact-details">
+      <div><span class="label">Phone</span>{{phoneDisplay}}</div>
+      <div><span class="label">Service area</span>{{cityState}}</div>
+      <div><span class="label">Address</span>{{fullAddress}}</div>
+    </div>
+    <form class="contact-form" id="quoteForm" action="{{formEndpoint}}" method="POST">
+      <input type="hidden" name="business" value="{{businessName}}">
+      <div class="form-row">
+        <label for="qf-name">Name</label>
+        <input type="text" id="qf-name" name="name" required>
+      </div>
+      <div class="form-row">
+        <label for="qf-phone">Phone</label>
+        <input type="tel" id="qf-phone" name="phone" required>
+      </div>
+      <div class="form-row">
+        <label for="qf-message">What do you need done?</label>
+        <textarea id="qf-message" name="message" required></textarea>
+      </div>
+      <button type="submit" id="qfSubmit">Request a quote</button>
+      <div class="form-status" id="qfStatus"></div>
+    </form>
+  </div>
+</section>
+
+<footer>{{businessName}} · {{fullAddress}}</footer>
+
+<script>
+  // Mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    menuToggle.classList.toggle('open', isOpen);
+    menuToggle.setAttribute('aria-expanded', isOpen);
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mobileNav.classList.remove('open');
+    menuToggle.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Before/after drag slider
+  const slider = document.getElementById('baSlider');
+  const before = document.getElementById('baBefore');
+  const handle = document.getElementById('baHandle');
+  let dragging = false;
+
+  function setPosition(clientX) {
+    const rect = slider.getBoundingClientRect();
+    let pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(0, Math.min(100, pct));
+    before.style.width = pct + '%';
+    handle.style.left = pct + '%';
+  }
+
+  slider.addEventListener('mousedown', (e) => { dragging = true; setPosition(e.clientX); });
+  window.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
+  window.addEventListener('mouseup', () => dragging = false);
+
+  slider.addEventListener('touchstart', (e) => { dragging = true; setPosition(e.touches[0].clientX); }, {passive: true});
+  window.addEventListener('touchmove', (e) => { if (dragging) setPosition(e.touches[0].clientX); }, {passive: true});
+  window.addEventListener('touchend', () => dragging = false);
+
+  // Reduced motion respect: disable smooth scroll if user prefers
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.style.scrollBehavior = 'auto';
+  }
+
+  // Contact form submit (Formspree, AJAX so we can show inline status)
+  const quoteForm = document.getElementById('quoteForm');
+  const qfSubmit = document.getElementById('qfSubmit');
+  const qfStatus = document.getElementById('qfStatus');
+
+  quoteForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    qfSubmit.disabled = true;
+    qfSubmit.textContent = 'Sending…';
+    qfStatus.className = 'form-status';
+    qfStatus.textContent = '';
+
+    try {
+      const res = await fetch(quoteForm.action, {
+        method: 'POST',
+        body: new FormData(quoteForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        qfStatus.textContent = "Thanks — we'll be in touch shortly.";
+        qfStatus.className = 'form-status success';
+        quoteForm.reset();
+        qfSubmit.textContent = 'Request a quote';
+      } else {
+        throw new Error('Submit failed');
+      }
+    } catch (err) {
+      qfStatus.textContent = "Something went wrong. Please call instead — {{phoneDisplay}}.";
+      qfStatus.className = 'form-status error';
+      qfSubmit.textContent = 'Request a quote';
+    }
+    qfSubmit.disabled = false;
+  });
+</script>
+
+</body>
+</html>
