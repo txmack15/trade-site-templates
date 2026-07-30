@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -227,79 +228,6 @@
     color: var(--clean);
   }
 
-  /* Before / after slider */
-  .slider-section { background: var(--paper); }
-  .ba-slider {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 7;
-    max-height: 420px;
-    border-radius: 4px;
-    overflow: hidden;
-    cursor: ew-resize;
-    user-select: none;
-    border: 1px solid var(--wet);
-  }
-  .ba-after, .ba-before {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-  }
-  .ba-after {
-    background: repeating-linear-gradient(135deg, var(--clean), var(--clean) 18px, #223e38 18px, #223e38 36px);
-  }
-  .ba-before {
-    background: repeating-linear-gradient(135deg, var(--dirty), var(--dirty) 14px, var(--dirty-2) 14px, var(--dirty-2) 28px);
-    overflow: hidden;
-  }
-  .ba-before::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 30% 70%, rgba(0,0,0,0.25), transparent 60%);
-  }
-  .ba-label {
-    position: relative;
-    z-index: 2;
-    padding: 16px 20px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.4rem;
-    letter-spacing: 0.05em;
-    color: var(--paper);
-    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
-  }
-  .ba-handle {
-    position: absolute;
-    top: 0; bottom: 0;
-    left: 50%;
-    width: 3px;
-    background: var(--brass);
-    transform: translateX(-50%);
-    z-index: 3;
-  }
-  .ba-handle::before {
-    content: '⇔';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 44px; height: 44px;
-    background: var(--brass);
-    color: var(--ink);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.2rem;
-    font-weight: 700;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-  }
-  .ba-hint {
-    text-align: center;
-    font-size: 0.85rem;
-    color: #6b7770;
-    margin-top: 14px;
-  }
 
   /* Services */
   .services-grid {
@@ -485,7 +413,6 @@
     .hero { min-height: auto; padding: 8px 0; }
     section { padding: 48px 0; }
     .stats .wrap { justify-content: flex-start; }
-    .ba-slider { aspect-ratio: 4 / 5; max-height: none; }
   }
 </style>
 </head>
@@ -496,7 +423,6 @@
     <div class="brand">{{businessName}}</div>
     <nav class="desktop-nav">
       <a href="#services">Services</a>
-      <a href="#before-after">Before &amp; After</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -507,7 +433,6 @@
   </div>
   <nav class="mobile-nav" id="mobileNav">
     <a href="#services">Services</a>
-    <a href="#before-after">Before &amp; After</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
     <a href="tel:{{phoneRaw}}">Call {{phoneDisplay}}</a>
@@ -535,19 +460,6 @@
   </div>
 </div>
 
-<section class="slider-section" id="before-after">
-  <div class="wrap">
-    <div class="section-label">See the difference</div>
-    <h2 class="section-title">Drag to compare</h2>
-    <div class="ba-slider" id="baSlider">
-      <div class="ba-after"><div class="ba-label">After</div></div>
-      <div class="ba-before" id="baBefore" style="width:50%;"><div class="ba-label">Before</div></div>
-      <div class="ba-handle" id="baHandle" style="left:50%;"></div>
-    </div>
-    <p class="ba-hint">Drag the handle to compare a typical before &amp; after result</p>
-  </div>
-</section>
-
 <section class="services" id="services">
   <div class="wrap">
     <div class="section-label">Services</div>
@@ -557,11 +469,11 @@
         <summary><div><span class="num">01</span><h3>{{service1Title}}</h3></div><span class="plus">+</span></summary>
         <p>{{service1Desc}}</p>
       </details>
-      <details class="service-card">
+      <details class="service-card" open>
         <summary><div><span class="num">02</span><h3>{{service2Title}}</h3></div><span class="plus">+</span></summary>
         <p>{{service2Desc}}</p>
       </details>
-      <details class="service-card">
+      <details class="service-card" open>
         <summary><div><span class="num">03</span><h3>{{service3Title}}</h3></div><span class="plus">+</span></summary>
         <p>{{service3Desc}}</p>
       </details>
@@ -631,28 +543,6 @@
     menuToggle.classList.remove('open');
     menuToggle.setAttribute('aria-expanded', false);
   }));
-
-  // Before/after drag slider
-  const slider = document.getElementById('baSlider');
-  const before = document.getElementById('baBefore');
-  const handle = document.getElementById('baHandle');
-  let dragging = false;
-
-  function setPosition(clientX) {
-    const rect = slider.getBoundingClientRect();
-    let pct = ((clientX - rect.left) / rect.width) * 100;
-    pct = Math.max(0, Math.min(100, pct));
-    before.style.width = pct + '%';
-    handle.style.left = pct + '%';
-  }
-
-  slider.addEventListener('mousedown', (e) => { dragging = true; setPosition(e.clientX); });
-  window.addEventListener('mousemove', (e) => { if (dragging) setPosition(e.clientX); });
-  window.addEventListener('mouseup', () => dragging = false);
-
-  slider.addEventListener('touchstart', (e) => { dragging = true; setPosition(e.touches[0].clientX); }, {passive: true});
-  window.addEventListener('touchmove', (e) => { if (dragging) setPosition(e.touches[0].clientX); }, {passive: true});
-  window.addEventListener('touchend', () => dragging = false);
 
   // Reduced motion respect: disable smooth scroll if user prefers
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
